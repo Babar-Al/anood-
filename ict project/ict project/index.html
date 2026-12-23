@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Memoria | Make every moment memorable</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="ribbon"></div>
+<header>
+<a href="#home"><img class="logo" data-logo alt="Memoria"></a>
+<button id="menu" class="btn" aria-expanded="false">Menu</button>
+<nav><a href="#home">Home</a><a href="#shop">Gift Collection</a><a href="#customize">Customize Your Gift</a><a href="#about">About Us</a><a href="#contact">Contact Us</a></nav>
+</header>
+<main>
+
+<div class="page" id="home">
+<section class="split">
+<div><h1>Make every moment memorable</h1>
+<p>Welcome to Memoria, where every gift tells a story. Pick the items, colours, packaging and message, and design a gift that fits the person receiving it.</p><br>
+<a class="btn" href="#customize">Build your gift</a></div>
+<button class="gift" aria-label="Open the gift" aria-pressed="false"><img data-img="ef6002acaa5c4007a896a4e8fcc55eeb" alt="Memoria gifts"><span class="flap l"></span><span class="flap r"></span><span class="bow">Open me</span></button>
+</section>
+<section class="tint"><h2>Featured gifts</h2><div class="tags">
+<a class="tag" href="#shop"><img data-img="a9d6a7bf8699466a9cad674ef2e103ad" alt=""><h3>Photo Books</h3></a>
+<a class="tag" href="#shop"><img data-img="7ee3adae8d154d009d3a162edc932131" alt=""><h3>Gift Boxes</h3></a>
+<a class="tag" href="#shop"><img data-img="69b890d73beb4885ac1de80784592d6c" alt=""><h3>Memory Cards</h3></a>
+<a class="tag" href="#shop"><img data-img="1f14691d1f8d4fa3b0da43158b1bba97" alt=""><h3>Gift Baskets</h3></a>
+</div></section>
+<section><h2 style="text-align:center">Why choose Memoria?</h2><ul class="why"><li>Personalized gifts</li><li>Unique designs</li><li>Gifts for every occasion</li><li>Meaningful memories</li></ul></section>
+</div>
+
+<div class="page" id="shop"><section>
+<h1>The Gift Collection</h1><p>Find the perfect gift for every special moment.</p><br>
+<div class="tags">
+<a class="tag" href="#customize" data-pick="0"><img data-img="441e945876564077a302ccd5812e7647" data-ext="png" alt=""><h3>Personalized Photo Books</h3><p>Beautiful books for preserving special memories.</p><b>Customize this</b></a>
+<a class="tag" href="#customize" data-pick="1"><img data-img="62cb1e45f5904020891489125fa94736" data-ext="png" alt=""><h3>Customized Gift Boxes</h3><p>Choose items, colours and packaging.</p><b>Customize this</b></a>
+<a class="tag" href="#customize" data-pick="2"><img data-img="0e9b2825812a4abaaed3fe31f740b32b" alt=""><h3>Gift Baskets</h3><p>Thoughtful collections for special occasions.</p><b>Customize this</b></a>
+<a class="tag" href="#customize" data-pick="3"><img data-img="baeff49d47f745c3ac178e76ff28cb74" alt=""><h3>Memory Boxes and Cards</h3><p>Personalized keepsakes and heartfelt messages.</p><b>Customize this</b></a>
+</div></section></div>
+
+<div class="page" id="customize"><section>
+<h1>Build your gift</h1><p>Choose a gift, make it yours, then send us your request.</p>
+<div class="split" id="builder">
+<form id="order" data-subject="Gift request">
+<fieldset><legend>Gift</legend><div class="chips" data-name="Gift" data-list="Photo Book,Gift Box,Gift Basket,Memory Box"></div></fieldset>
+<fieldset><legend>Colour</legend><div class="chips" data-name="Colour" data-list="Pink,Red,Orange,Yellow,Green,Blue,Purple,Brown,Black,White"></div></fieldset>
+<fieldset><legend>Design</legend><div class="chips" data-name="Design" data-list="Floral,Minimal,Elegant,Cute"></div></fieldset>
+<fieldset><legend>Packaging</legend><div class="chips" data-name="Packaging" data-list="Ribbon,Gift Wrap,Luxury Gift Box,Decorative Packaging"></div></fieldset>
+<div class="two"><label>Your name<input name="Name" required></label><label>Your email<input type="email" name="Email" required></label>
+<label>Recipient’s name<input name="Recipient" required></label><label>Occasion<input name="Occasion" required></label>
+<label>Budget (with currency)<input name="Budget" required></label><label>Quantity<input type="number" min="1" value="1" name="Quantity" required></label></div>
+<label>Required date (optional)<input type="date" name="Date"></label>
+<label>Personal message<textarea id="msg" name="Message" maxlength="200" rows="3"></textarea></label>
+<label>Special instructions<textarea name="Instructions" rows="2"></textarea></label>
+<p>This is a request, not a purchase. We confirm price, availability and delivery first. To include pictures, attach them to the email that opens.</p>
+<button class="btn">Email my gift request</button><p role="status"></p>
+</form>
+<div id="preview"><div id="box"><img id="pimg" alt="Your chosen gift"></div><div id="note" aria-live="polite">Your message appears here</div><p id="sum"></p></div>
+</div></section></div>
+
+<div class="page" id="about">
+<section class="split"><div><h1>About Memoria</h1><p>Memoria is a personalized gift brand created to make ordinary gifts more special and meaningful. Ready-made presents don’t always match the receiver’s personality, so we let you create your own.</p><br><p>Our mission is to help people express love, care and appreciation through thoughtful presents.</p></div><img data-img="fad92b73dae142b1b3846e5030537345" data-ext="png" alt="About Memoria" style="border-radius:110px 110px 16px 16px;margin:auto"></section>
+<section class="tint"><h2>Every gift has a story</h2><p>Our journey began with the idea of turning simple presents into meaningful memories. A favourite photograph, a special colour, a thoughtful message or beautiful packaging: every choice makes a gift mean more.</p></section>
+<section><h2>Why Memoria?</h2>
+<details open><summary>Made just for you</summary>Every gift can be customized to your preferences.</details>
+<details><summary>Personal touches</summary>Add photographs, names and heartfelt messages.</details>
+<details><summary>Beautiful choices</summary>Choose products, colours, designs and packaging that match your style.</details>
+<details><summary>Gifts for every occasion</summary>Birthdays, graduations, anniversaries, friendships and more.</details>
+<details><summary>Memories that last</summary>Something your loved ones can cherish.</details></section>
+</div>
+
+<div class="page" id="contact">
+<section class="split" style="align-items:start">
+<form data-subject="Message from website"><h1>Send a message</h1>
+<div class="two"><label>First name<input name="First name" required></label><label>Last name<input name="Last name" required></label></div>
+<label>Email<input type="email" name="Email" required></label><label>Subject<input name="Subject"></label>
+<label>Your message<textarea name="Message" rows="5" required></textarea></label><button class="btn">Email this message</button><p role="status"></p></form>
+<div><h2>Get in touch</h2><p>Email: <a href="mailto:memoria@gifts.com.pk">memoria@gifts.com.pk</a><br>Instagram: <a href="https://www.instagram.com/memoria_gifts">memoria_gifts</a><br>Facebook: The_memoria</p><br></div>
+</section>
+<section class="tint"><h2>Frequently asked questions</h2>
+<details><summary>Can I customize my own gift box?</summary>Yes. You choose the items, colours, packaging and message.</details>
+<details><summary>Can I add photographs and messages?</summary>Yes, to selected products.</details>
+<details><summary>What occasions do you offer gifts for?</summary>Birthdays, graduations, anniversaries, friendships and other special occasions.</details>
+<details><summary>How can I place an order?</summary>Pick a gift, customize it and send us your request to discuss your order.</details></section>
+</div>
+</main>
+<footer>
+<img class="logo" data-logo alt="Memoria">
+<h3>Little joys, delivered to your inbox</h3>
+<form data-subject="Newsletter signup"><input type="email" name="Email" placeholder="Email address" aria-label="Email address" required><label><input type="checkbox" required>I agree to receive the weekly newsletter and marketing updates.</label><button class="btn">Subscribe by email</button><p role="status"></p></form>
+<p><a href="https://www.instagram.com/memoria_gifts">Instagram</a></p>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>

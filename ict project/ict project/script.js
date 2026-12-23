@@ -1,0 +1,52 @@
+const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
+const IMG={logo:'images/logo.png'};
+const ph=(t,w=600,h=600)=>'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}"><rect width="100%" height="100%" fill="#f6d5e6"/><text x="50%" y="50%" dy=".35em" text-anchor="middle" font-family="Georgia" font-weight="bold" font-size="${h/8}" fill="#4a2139">${t}</text></svg>`);
+const P0='images/home-main.jpg';
+IMG['ef6002acaa5c4007a896a4e8fcc55eeb']=P0;
+const P1='images/photo-book.jpg';
+IMG['a9d6a7bf8699466a9cad674ef2e103ad']=P1;
+IMG['441e945876564077a302ccd5812e7647']=P1;
+const P2='images/gift-basket.jpg';
+IMG['1f14691d1f8d4fa3b0da43158b1bba97']=P2;
+IMG['0e9b2825812a4abaaed3fe31f740b32b']=P2;
+const P3='images/memory-box.jpg';
+IMG['69b890d73beb4885ac1de80784592d6c']=P3;
+IMG['baeff49d47f745c3ac178e76ff28cb74']=P3;
+const P4='images/gift-box.jpg';
+IMG['7ee3adae8d154d009d3a162edc932131']=P4;
+IMG['62cb1e45f5904020891489125fa94736']=P4;
+IMG['378c9ad6776d40539a1a72440d78cc46']=P4;
+IMG['102ec38be1f94d1ab2b965ce9b51a782']=P3;
+IMG['fad92b73dae142b1b3846e5030537345']='images/about.jpg';
+const src=id=>IMG[id]||ph('Photo soon');
+$$('[data-img]').forEach(i=>{i.src=src(i.dataset.img);i.loading='lazy'});
+$$('[data-logo]').forEach(i=>i.src=IMG.logo||ph('Memoria',310,132));
+$$('.chips').forEach(c=>c.innerHTML=c.dataset.list.split(',').map((v,i)=>`<label><input type="radio" name="${c.dataset.name}" value="${v}" ${i?'':'checked'}><span>${v}</span></label>`).join(''));
+const hex={Pink:'#E9A9C8',Red:'#c94b55',Orange:'#eda261',Yellow:'#f2d675',Green:'#8fb996',Blue:'#8aaed6',Purple:'#a98bc4',Brown:'#9b755c',Black:'#2b2529',White:'#fff'};
+const pics=[['441e945876564077a302ccd5812e7647','png'],['378c9ad6776d40539a1a72440d78cc46'],['0e9b2825812a4abaaed3fe31f740b32b'],['102ec38be1f94d1ab2b965ce9b51a782']];
+const order=$('#order');
+function preview(){
+ const d=new FormData(order),g=['Photo Book','Gift Box','Gift Basket','Memory Box'].indexOf(d.get('Gift'));
+ $('#pimg').src=src(pics[g][0]);$('#box').style.setProperty('--c',hex[d.get('Colour')]);
+ $('#note').textContent=d.get('Message')||'Your message appears here';
+ $('#sum').textContent=`${d.get('Colour')} ${d.get('Gift')}, ${d.get('Design')} design, ${d.get('Packaging')}`;
+}
+order.addEventListener('input',e=>{preview();if(e.target.type==='radio'){const b=$('#box');b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop')}});
+$$('[data-pick]').forEach(a=>a.onclick=()=>{order.querySelectorAll('[name=Gift]')[a.dataset.pick].checked=true;preview()});
+$$('form').forEach(f=>f.onsubmit=e=>{e.preventDefault();
+ const body=[...new FormData(f)].map(([k,v])=>k+': '+v).join('\n');
+ location.href=`mailto:memoria@gifts.com.pk?subject=${encodeURIComponent(f.dataset.subject)}&body=${encodeURIComponent(body)}`;
+ f.querySelector('[role=status]').textContent='If your email app didn’t open, copy this and send it to memoria@gifts.com.pk:\n\n'+body;
+});
+$('.gift').onclick=e=>e.currentTarget.setAttribute('aria-pressed',e.currentTarget.classList.toggle('open'));
+const nav=$('nav'),menu=$('#menu');
+menu.onclick=()=>menu.setAttribute('aria-expanded',nav.classList.toggle('show'));
+function route(){
+ const id=['home','shop','customize','about','contact'].includes(location.hash.slice(1))?location.hash.slice(1):'home';
+ $$('.page').forEach(p=>p.classList.toggle('on',p.id===id));
+ $$('nav a').forEach(a=>a.classList.toggle('on',a.hash==='#'+id));
+ nav.classList.remove('show');menu.setAttribute('aria-expanded',false);scrollTo(0,0);
+}
+addEventListener('hashchange',route);
+addEventListener('scroll',()=>$('#ribbon').style.width=scrollY/(document.body.scrollHeight-innerHeight||1)*100+'%');
+route();preview();

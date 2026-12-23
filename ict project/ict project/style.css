@@ -1,0 +1,76 @@
+:root{--pink:#E9A9C8;--mauve:#A65F83;--ivory:#FFF8FB;--plum:#4a2139}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:16px/1.65 Arial,sans-serif;color:var(--plum);background:var(--ivory);overflow-x:hidden}
+h1,h2,h3{font-family:Georgia,serif;font-weight:700;line-height:1.15;margin-bottom:.5em}
+h1{font-size:clamp(2.3rem,6vw,4.8rem)}h2{font-size:clamp(1.7rem,3.5vw,2.6rem)}
+img{max-width:100%;display:block}a{color:inherit}
+#ribbon{position:fixed;top:0;left:0;height:5px;background:var(--mauve);z-index:9}
+header{position:sticky;top:0;z-index:5;background:#fff;display:flex;justify-content:space-between;align-items:center;padding:8px 5vw;border-bottom:3px double var(--pink)}
+.logo{width:140px;mix-blend-mode:multiply}
+nav{display:flex;gap:24px}nav a{text-decoration:none;padding:6px 0;background:linear-gradient(var(--mauve),var(--mauve)) left bottom/0 2px no-repeat;transition:.35s}
+nav a:hover,nav a.on{background-size:100% 2px}
+#menu{display:none}
+.page{display:none}.page.on{display:block;animation:unwrap .7s ease}
+@keyframes unwrap{from{clip-path:inset(0 50%)}to{clip-path:inset(0)}}
+section{padding:64px 6vw}.tint{background:#fbe6f0}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:5vw;align-items:center}
+.btn{display:inline-block;background:var(--plum);color:#fff;border:0;border-radius:40px;padding:13px 28px;font:bold 1rem Arial;text-decoration:none;cursor:pointer;transition:transform .3s}
+.btn:hover{transform:rotate(-2deg) scale(1.05)}
+:focus-visible{outline:3px solid var(--mauve);outline-offset:3px}
+/* Signature: a photo inside a gift that opens */
+.gift{position:relative;width:min(100%,520px);margin:60px auto 0;cursor:pointer;border:0;background:none;display:block}
+.gift img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:12px}
+.flap{position:absolute;top:0;bottom:0;width:50%;background:var(--pink);transition:transform 1s cubic-bezier(.7,0,.2,1)}
+.l{left:0;border-right:12px solid var(--mauve);border-radius:12px 0 0 12px}
+.r{right:0;border-left:12px solid var(--mauve);border-radius:0 12px 12px 0}
+.bow{position:absolute;left:50%;top:50%;translate:-50% -50%;font:bold 1rem Arial;background:var(--mauve);color:#fff;padding:16px 22px;border-radius:50% 8px;transition:.5s;animation:wiggle 3s infinite}
+@keyframes wiggle{80%,100%{rotate:0deg}85%{rotate:-8deg}92%{rotate:8deg}}
+.open .l{transform:translateX(-85%) rotate(-7deg)}.open .r{transform:translateX(85%) rotate(7deg)}
+.open .bow{opacity:0;scale:2}
+/* Products hang like gift tags */
+.tags{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;padding-top:30px}
+.tag{position:relative;background:#fff;padding:14px 14px 22px;border-radius:40px 40px 10px 10px;border:1px solid var(--pink);text-align:center;transform-origin:50% -30px;text-decoration:none}
+.tag::before{content:"";position:absolute;left:50%;top:-30px;height:36px;width:2px;background:var(--mauve)}
+.tag:hover{animation:swing 1.2s ease}
+@keyframes swing{20%{rotate:5deg}45%{rotate:-4deg}70%{rotate:2deg}}
+.tag img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:30px 30px 6px 6px;margin-bottom:14px}
+.why{list-style:none;display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+.why li,details{background:#fff;border:2px dashed var(--pink);border-radius:14px;padding:16px 22px}
+details{margin-bottom:12px}summary{cursor:pointer;font-weight:bold}
+form{display:grid;gap:14px}label{font-weight:bold;display:grid;gap:4px}
+input,select,textarea{font:inherit;width:100%;padding:11px;border:1px solid var(--mauve);border-radius:8px;background:#fff}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+fieldset{border:0}legend{font:bold 1.1rem Georgia;margin:14px 0 8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips label{display:block;cursor:pointer}
+.chips input{position:absolute;opacity:0;width:1px}
+.chips span{display:block;padding:8px 15px;border:1px solid var(--mauve);border-radius:30px;background:#fff}
+.chips :checked+span{background:var(--plum);color:#fff}.chips :focus-visible+span{outline:3px solid var(--mauve)}
+#builder{align-items:start}
+#preview{position:sticky;top:100px;text-align:center}
+#box{--c:#E9A9C8;width:min(100%,340px);aspect-ratio:1;margin:auto;padding:22px;background:var(--c);border-radius:18px;box-shadow:12px 14px 0 #0002;position:relative;transition:background .5s}
+#box img{width:100%;height:100%;object-fit:cover;border-radius:8px}
+#box::after{content:"";position:absolute;inset:0 46%;background:#fff9;transition:.4s}
+#box.pop{animation:swing .9s}
+#note{margin-top:28px;background:#fff;padding:14px;rotate:-2deg;font:italic 1.1rem Georgia;overflow-wrap:anywhere}
+footer{background:#fff;text-align:center;padding:40px 6vw;border-top:3px double var(--pink)}
+footer .logo{margin:0 auto 16px}footer form{max-width:420px;margin:0 auto 20px}
+footer label{font-weight:400;display:block;font-size:.9rem}footer [type=checkbox]{width:auto;margin-right:6px}
+@media(max-width:1024px){.tags{grid-template-columns:1fr 1fr}}
+@media(max-width:800px){
+#menu{display:block}nav{display:none;position:absolute;left:0;right:0;top:100%;background:#fff;flex-direction:column;padding:16px 6vw;gap:8px}
+nav.show{display:flex}.split{grid-template-columns:1fr}#preview{position:static}section{padding:44px 6vw}}
+@media(max-width:480px){.tags,.two{grid-template-columns:1fr}.logo{width:115px}}
+html,body{overflow-x:clip}
+:root{color-scheme:light;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+header{top:env(safe-area-inset-top,0)}
+.split>*,.two>*,.tags>*,fieldset{min-width:0}input,textarea,select{min-width:0;max-width:100%;font-size:16px}
+a[href^=mailto]{overflow-wrap:anywhere}[role=status]{white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:800px){.split,#builder{grid-template-columns:minmax(0,1fr)}.gift{margin-top:12px}}
+@media(max-width:480px){.two,.tags{grid-template-columns:minmax(0,1fr)}section{padding:36px 20px}header{padding:8px 16px}h1{font-size:2.1rem}.chips span{padding:10px 14px}.btn{max-width:100%}}
+header,footer,nav{background:#fff8fc}
+.logo{width:180px;height:auto}
+@media(max-width:480px){.logo{width:140px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.logo{mix-blend-mode:normal}
+.page{scroll-margin-top:100px}
